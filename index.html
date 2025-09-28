@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My Google Clone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="logo">My Google</h1>
+    <form id="searchForm">
+      <input type="text" id="q" placeholder="Search..." autofocus />
+      <div class="buttons">
+        <button type="submit">Search</button>
+        <button type="button" id="lucky">I'm Feeling Lucky</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('searchForm');
+    const input = document.getElementById('q');
+    const lucky = document.getElementById('lucky');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const query = encodeURIComponent(input.value.trim());
+      if (!query) return;
+      window.open("https://www.google.com/search?q=" + query, "_blank");
+    });
+
+    lucky.addEventListener('click', () => {
+      const query = encodeURIComponent(input.value.trim());
+      if (!query) return;
+      window.open("https://www.google.com/search?btnI=1&q=" + query, "_blank");
+    });
+  </script>
+</body>
+</html>
